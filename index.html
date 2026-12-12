@@ -642,18 +642,15 @@
                 onerror="this.onerror=null;this.src='https://placehold.co/440x550/19191D/F8FAFC?text=CUSTOM+EDITS';"
                 class="w-full h-full object-cover object-center transition-all duration-500"
               />
-              <div class="absolute inset-2 border border-white/20 pointer-events-none flex flex-col justify-between p-2 font-mono text-[9px]">
-                <div class="flex justify-between items-start gap-1 text-crisp/90">
-                  <span id="pass-src-label" class="bg-black/75 backdrop-blur-sm px-1.5 py-0.5 rounded">SRC: CUSTOM_EDITS</span>
-                  <span class="bg-black/75 backdrop-blur-sm px-1.5 py-0.5 rounded text-amberCta font-bold shrink-0">422</span>
-                </div>
-                <div class="flex justify-between items-end gap-1">
-                  <span id="pass-badge-tag" class="bg-electric text-crisp uppercase tracking-widest px-2 py-0.5 rounded shadow">
-                    SIGNED BY THARUN’S POD
-                  </span>
-                  <span class="bg-black/75 backdrop-blur-sm px-1.5 py-0.5 rounded text-crisp/80 shrink-0">24FPS</span>
-                </div>
-              </div>
+            </div>
+
+            <!-- Clean Camera Metadata Strip Below Frame (Zero overlap on image text) -->
+            <div class="mt-2.5 flex items-center justify-between gap-2 font-mono text-[9px] text-muted px-1">
+              <span id="pass-src-label" class="text-crisp/80">SRC: CUSTOM_EDITS</span>
+              <span id="pass-badge-tag" class="bg-electric/25 border border-electric/40 text-electricSoft uppercase tracking-widest px-2 py-0.5 rounded">
+                SIGNED BY THARUN’S POD
+              </span>
+              <span>422 &middot; 24FPS</span>
             </div>
 
             <!-- Live Retention Audio Waveform inside the Pass -->
@@ -662,8 +659,8 @@
                 <span>RETENTION WAVEFORM</span>
                 <span id="pass-retention-readout" class="text-electricSoft font-bold">PEAK HOLD: 86%</span>
               </div>
-              <div id="pass-waveform" class="h-10 bg-matte/90 rounded-lg border border-white/10 px-2.5 flex items-center gap-1 overflow-hidden">
-                <!-- Populated dynamically -->
+              <div id="pass-waveform" class="h-10 bg-matte/90 rounded-lg border border-white/10 px-2.5 py-1.5 flex items-center gap-1 overflow-hidden">
+                <!-- Populated dynamically with explicit colors -->
               </div>
             </div>
 
@@ -685,7 +682,8 @@
             <button
               id="pass-lock-btn"
               onclick="openBookingModal('Take 03 — Custom Edits (Direct w/ Tharun)')"
-              class="mt-5 w-full py-3.5 rounded-xl bg-amberCta hover:bg-amberHover text-matte font-mono text-xs uppercase tracking-[0.18em] font-bold transition-all shadow-lg shadow-amberCta/25"
+              style="background-color: #F59E0B; color: #121212;"
+              class="mt-5 w-full py-3.5 rounded-xl hover:brightness-110 font-mono text-xs uppercase tracking-[0.18em] font-bold transition-all shadow-lg shadow-amberCta/25"
             >
               LOCK TAKE &amp; BOOK CALL &rarr;
             </button>
@@ -856,11 +854,11 @@
 
     function renderPassWaveform(multiplier) {
       const container = document.getElementById('pass-waveform');
-      const bars = [32, 60, 84, 94, 68, 46, 88, 96, 74, 52, 90, 78, 48, 92, 85, 62, 76, 95, 70, 54];
+      const bars = [34, 62, 84, 94, 68, 46, 88, 96, 74, 52, 90, 78, 48, 92, 85, 62, 76, 95, 70, 54];
       container.innerHTML = bars.map((h, idx) => {
-        const adj = Math.max(22, Math.min(96, Math.round(h * multiplier + ((idx % 3) * 3))));
-        const color = idx % 4 === 0 ? 'bg-amberCta' : 'bg-electric';
-        return `<div class="wave-bar flex-1 rounded-full ${color}" style="height:${adj}%"></div>`;
+        const adj = Math.max(24, Math.min(96, Math.round(h * multiplier + ((idx % 3) * 3))));
+        const hexColor = idx % 4 === 0 ? '#F59E0B' : '#7C3AED';
+        return `<div class="wave-bar flex-1 rounded-full" style="height:${adj}%; background-color:${hexColor}; min-width:4px;"></div>`;
       }).join('');
     }
 
