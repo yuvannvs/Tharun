@@ -26,7 +26,7 @@
             electric: '#7C3AED',
             electricSoft: '#A78BFA',
             amberCta: '#F59E0B',
-            amberHover: '#D97706',
+    /var/folders/49/f_h4c9v52w9_68cmzm8ztmbc0000gn/T/TemporaryItems/NSIRD_screencaptureui_3fjqYL/Screenshot 2026-12-12 at 11.37.20 PM.png        amberHover: '#D97706',
             crisp: '#F8FAFC',
             muted: '#94A3B8',
           }
@@ -633,25 +633,25 @@
               <span class="text-amberCta font-bold">● LIVE</span>
             </div>
 
-            <!-- Director Viewfinder Monitor Frame -->
-            <div class="rounded-xl overflow-hidden border border-white/15 bg-black relative aspect-[4/3]">
+            <!-- Director Viewfinder Monitor Frame (Dynamically adapts aspect ratio per take) -->
+            <div id="pass-monitor-frame" class="rounded-xl overflow-hidden border border-white/15 bg-black relative aspect-[4/5] max-h-[330px] mx-auto w-full transition-all duration-500">
               <img
                 id="pass-monitor-img"
                 src="take-custom.png"
                 alt="Custom Edits Director Monitor"
-                onerror="this.onerror=null;this.src='https://placehold.co/440x330/19191D/F8FAFC?text=CUSTOM+EDITS';"
-                class="w-full h-full object-contain transition-all duration-500"
+                onerror="this.onerror=null;this.src='https://placehold.co/440x550/19191D/F8FAFC?text=CUSTOM+EDITS';"
+                class="w-full h-full object-cover object-center transition-all duration-500"
               />
               <div class="absolute inset-2 border border-white/20 pointer-events-none flex flex-col justify-between p-2 font-mono text-[9px]">
-                <div class="flex justify-between text-crisp/90">
-                  <span id="pass-src-label" class="bg-black/70 px-1.5 py-0.5 rounded">SRC: CUSTOM_EDITS_MASTER</span>
-                  <span class="bg-black/70 px-1.5 py-0.5 rounded text-amberCta font-bold">PRO-RES 422</span>
+                <div class="flex justify-between items-start gap-1 text-crisp/90">
+                  <span id="pass-src-label" class="bg-black/75 backdrop-blur-sm px-1.5 py-0.5 rounded">SRC: CUSTOM_EDITS</span>
+                  <span class="bg-black/75 backdrop-blur-sm px-1.5 py-0.5 rounded text-amberCta font-bold shrink-0">422</span>
                 </div>
-                <div class="flex justify-between items-end">
-                  <span id="pass-badge-tag" class="bg-electric text-crisp uppercase tracking-widest px-2 py-0.5 rounded">
+                <div class="flex justify-between items-end gap-1">
+                  <span id="pass-badge-tag" class="bg-electric text-crisp uppercase tracking-widest px-2 py-0.5 rounded shadow">
                     SIGNED BY THARUN’S POD
                   </span>
-                  <span class="bg-black/70 px-1.5 py-0.5 rounded text-crisp/80">24FPS</span>
+                  <span class="bg-black/75 backdrop-blur-sm px-1.5 py-0.5 rounded text-crisp/80 shrink-0">24FPS</span>
                 </div>
               </div>
             </div>
@@ -808,9 +808,10 @@
         code: 'TAKE 01 · HOOK ENGINE',
         summary: '16 high-retention Reels, Shorts & X videos monthly—complete with hook rewrites, kinetic typography, and punchy sonic risers.',
         specs: ['✓ 16 Vertical Cuts / Mo', '✓ Hook Script Rewrites', '✓ 48-Hr Turnaround'],
-        hud: 'PRESET: HOOK ENGINE',
-        srcLabel: 'SRC: HOOK_ENGINE_9X16',
+        hud: 'PRESET: HOOK ENGINE (9:16)',
+        srcLabel: 'SRC: 9X16_REEL',
         img: 'take-hook.png',
+        frameClass: 'rounded-xl overflow-hidden border border-white/15 bg-black relative aspect-[9/16] max-h-[340px] mx-auto transition-all duration-500',
         badge: '48H FAST-TRACK',
         retention: 'PEAK HOLD: 82%',
         waveMult: 0.78,
@@ -823,9 +824,10 @@
         code: 'TAKE 02 · FLAGSHIP YT',
         summary: '4 documentary YouTube long-form edits + 12 viral vertical cuts + A/B tested packaging built directly on Tharun’s playbook.',
         specs: ['✓ 4 Long-Form Docs', '✓ 12 Vertical Cuts', '✓ Thumbnail Packaging'],
-        hud: 'PRESET: FLAGSHIP YT',
-        srcLabel: 'SRC: FLAGSHIP_YT_4K',
+        hud: 'PRESET: FLAGSHIP YT (16:9)',
+        srcLabel: 'SRC: 16X9_MASTER',
         img: 'take-flagship.png',
+        frameClass: 'rounded-xl overflow-hidden border border-white/15 bg-black relative aspect-video w-full transition-all duration-500',
         badge: 'MOST REQUESTED',
         retention: 'AVG WATCH: 68%',
         waveMult: 0.88,
@@ -838,9 +840,10 @@
         code: 'TAKE 03 · CUSTOM POD',
         summary: 'Dedicated creative pod directed alongside Tharun—built for high-stakes cohort launches, founder personal brands, and end-to-end channel dominance.',
         specs: ['✓ Direct Creative Direction', '✓ Launch VSL + Page Assets', '✓ 2 Founder Slots Open'],
-        hud: 'ALL-ACCESS · REC.709',
-        srcLabel: 'SRC: CUSTOM_EDITS_MASTER',
+        hud: 'ALL-ACCESS · REC.709 (4:5)',
+        srcLabel: 'SRC: CUSTOM_EDITS',
         img: 'take-custom.png',
+        frameClass: 'rounded-xl overflow-hidden border border-white/15 bg-black relative aspect-[4/5] max-h-[330px] mx-auto w-full transition-all duration-500',
         badge: 'SIGNED BY THARUN’S POD',
         retention: 'PEAK HOLD: 86%',
         waveMult: 1.0,
@@ -888,6 +891,7 @@
 
       document.getElementById('pass-hud-header').textContent = take.hud;
       document.getElementById('pass-src-label').textContent = take.srcLabel;
+      document.getElementById('pass-monitor-frame').className = take.frameClass;
       document.getElementById('pass-monitor-img').src = take.img;
       document.getElementById('pass-badge-tag').textContent = take.badge;
       document.getElementById('pass-retention-readout').textContent = take.retention;
