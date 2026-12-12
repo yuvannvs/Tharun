@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,50,600;0,9..144,50,700;0,9..144,50,800;1,9..144,50,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,50,600;0,9..144,50,700;0,9..144,50,800;1,9..144,50,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -15,8 +15,8 @@
           fontFamily: {
             editorial: ['"Fraunces"', 'serif'],
             serifBody: ['"Cormorant Garamond"', 'serif'],
-            script: ['"Great Vibes"', 'cursive'],
-            sans: ['Inter', 'sans-serif'],
+            script: ['"Caveat"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
@@ -74,36 +74,6 @@
       border-top: 2px dotted rgba(248, 250, 252, 0.25);
     }
 
-    /* 35mm film sprocket strip styling */
-    .film-sprockets {
-      background-image: radial-gradient(circle, #F8FAFC 3.5px, transparent 4px);
-      background-size: 24px 18px;
-      background-repeat: repeat-x;
-      background-position: center;
-    }
-
-    /* Overlapping editorial text over portrait */
-    .ghost-overlay-text {
-      color: rgba(248, 250, 252, 0.92);
-      text-shadow: 0 6px 32px rgba(18, 18, 18, 0.85);
-    }
-
-    /* Continuous smooth marquee for 35mm contact sheet */
-    @keyframes reelScroll {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
-    }
-
-    .reel-track {
-      display: flex;
-      width: max-content;
-      animation: reelScroll 36s linear infinite;
-    }
-
-    .reel-wrapper:hover .reel-track {
-      animation-play-state: paused;
-    }
-
     .hairline {
       border-color: rgba(248, 250, 252, 0.12);
     }
@@ -115,6 +85,15 @@
     }
     .gallery-portrait:hover {
       transform: translateY(-4px) scale(1.01);
+    }
+
+    /* Freehand SVG curve gentle float */
+    @keyframes floatCurve {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(-1deg); }
+    }
+    .freehand-curve-wrap {
+      animation: floatCurve 6s ease-in-out infinite;
     }
 
     /* Custom NLE Timeline Scrubber Range Input */
@@ -145,7 +124,7 @@
       cursor: ew-resize;
     }
 
-    /* Clapperboard diagonal stripes & snap animation (Option 01 + 03 Fusion) */
+    /* Clapperboard diagonal stripes & snap animation */
     .clapper-stripes {
       background: repeating-linear-gradient(
         -55deg,
@@ -188,7 +167,7 @@
       </svg>
     </button>
 
-    <a href="#" class="font-script text-3xl sm:text-4xl text-crisp tracking-wide select-none hover:text-electricSoft transition-colors">
+    <a href="#" class="font-script font-bold text-3xl sm:text-4xl text-crisp tracking-wide select-none hover:text-electricSoft transition-colors">
       The Boring Edit
     </a>
 
@@ -202,41 +181,46 @@
     <div class="border-y hairline py-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted">
       <a href="#hero" class="hover:text-electricSoft transition-colors">01 / Exhibition Cover</a>
       <a href="#headache" class="hover:text-electricSoft transition-colors">02 / Timeline Scrubber</a>
-      <a href="#reel" class="hover:text-electricSoft transition-colors">03 / 35mm Contact Sheet</a>
+      <a href="#archive" class="hover:text-electricSoft transition-colors">03 / Story Architecture</a>
       <a href="#studio-console" class="hover:text-amberCta transition-colors">04 / Clapperboard &amp; VIP Pass</a>
     </div>
   </div>
 
   <main>
     <!-- =========================================================
-         SECTION 01 — DRIBBBLE EDITORIAL HERO COVER (DARK SUITE)
-         Reads naturally: "THE EDIT IS NEVER A Boring STORY"
+         SECTION 01 — CLEAN DRIBBBLE EDITORIAL COVER HERO
+         "THE EDIT" -> "is never" -> "A Boring STORY"
          ========================================================= -->
     <section id="hero" class="max-w-[1380px] mx-auto px-5 sm:px-10 pt-4 pb-20 sm:pb-28 relative">
-      <!-- Subtle Electric Purple Ambient Spotlight -->
       <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[540px] h-[420px] bg-electric/15 blur-[130px] rounded-full pointer-events-none"></div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
 
-        <!-- Left Towering Electric Purple Typography + Perforated Ticket Stub -->
+        <!-- Left Towering Electric Purple Typography + Clear Value Prop + Ticket Stub -->
         <div class="lg:col-span-5 relative z-20 flex flex-col justify-between lg:min-h-[670px]">
-          <div class="pt-2 sm:pt-6">
-            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-muted block mb-4">
-              EST. BANGALORE &middot; 846K+ AUDIENCE SCALE
+          <div class="pt-2 sm:pt-4">
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-muted block mb-3">
+              HIGH-RETENTION EDITING AGENCY &middot; 846K+ SCALE
             </span>
-            <h1 class="hero-display text-[4.4rem] sm:text-[6.2rem] xl:text-[7.2rem] text-electricSoft uppercase select-none">
+            <h1 class="hero-display text-[4.5rem] sm:text-[6.2rem] xl:text-[7rem] text-electric uppercase select-none">
               THE<br />EDIT
             </h1>
+            <p class="mt-4 font-sans text-sm sm:text-base text-muted max-w-xs leading-relaxed">
+              End-to-end YouTube documentaries &amp; high-retention vertical edits engineered around Tharun’s playbook.
+            </p>
+            <!-- Mobile-only connector -->
+            <span class="lg:hidden font-script font-bold text-4xl text-crisp/90 block mt-3 -rotate-2">
+              is never...
+            </span>
           </div>
 
-          <!-- Bottom-Left Scalloped Ticket Stub (Dribbble Signature) -->
-          <div class="mt-10 lg:mt-0 max-w-[270px]">
+          <!-- Bottom-Left Scalloped Ticket Stub -->
+          <div class="mt-10 lg:mt-0 w-full max-w-[260px]">
             <div class="ticket-stub pt-5 pb-4 px-5 border-x border-b border-electric/35 shadow-2xl">
-              <button onclick="openBookingModal('Priority Channel Audit')" class="w-full text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-amberCta hover:text-crisp transition-colors pb-4 block">
+              <button onclick="openBookingModal('Priority Edit Audit')" class="w-full text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-amberCta hover:text-crisp transition-colors pb-4 block">
                 BOOK AUDIT &rarr;
               </button>
               <div class="ticket-perforation pt-4">
-                <!-- Framed Studio Portrait inside Ticket -->
                 <div class="p-1 bg-gradient-to-br from-electric via-electricSoft to-amberCta rounded-[3px]">
                   <div class="bg-matte p-1">
                     <img
@@ -256,46 +240,76 @@
           </div>
         </div>
 
-        <!-- Center Editorial Portrait + Overlapping Layer Typography -->
+        <!-- Center Editorial Framed Portrait + Single Clean Curved "is never" -->
         <div class="lg:col-span-4 relative flex justify-center items-center my-4 lg:my-0">
-          <div class="relative w-full max-w-[420px] aspect-[3/4.1] bg-surface border border-white/15 p-3 gallery-portrait z-10">
+          <div class="relative w-full max-w-[420px] aspect-[3/4.2] bg-surface border border-white/15 p-3 gallery-portrait z-10">
             <div class="w-full h-full overflow-hidden bg-matte relative">
               <img
                 src="tharun-hero.png"
                 alt="Tharun Naik — Founder of The Boring Edit"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x800/19191D/F8FAFC?text=THARUN+NAIK';"
-                class="w-full h-full object-cover object-top contrast-105"
+                class="w-full h-full object-cover object-top contrast-110 brightness-105"
               />
-              <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-matte via-matte/45 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,transparent_48%,rgba(18,18,18,0.78)_100%)] pointer-events-none"></div>
+              <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-matte via-matte/65 to-transparent pointer-events-none"></div>
             </div>
 
-            <!-- Overlapping Translucent Text Layer Across Lower Portrait -->
-            <div class="hidden sm:block absolute -left-24 -right-28 bottom-10 z-30 pointer-events-none select-none">
-              <p class="hero-display text-[3.8rem] xl:text-[4.8rem] uppercase text-center tracking-tight">
-                <span class="ghost-overlay-text">IS NEVER</span>
-              </p>
+            <!-- Single Clean Hand-Drawn Arc ("is never") Sweeping Across Lower Frame -->
+            <div class="hidden lg:block freehand-curve-wrap absolute -left-16 -right-16 bottom-5 z-30 pointer-events-none select-none">
+              <svg viewBox="0 0 560 150" class="w-full h-auto overflow-visible" aria-label="is never">
+                <defs>
+                  <path id="freehand-never-curve" d="M 45 100 C 175 35, 345 130, 515 62" fill="none" />
+                  <filter id="curve-shadow" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#121212" flood-opacity="0.95" />
+                  </filter>
+                </defs>
+
+                <!-- Subtle amber hand-drawn swoosh underline -->
+                <path
+                  d="M 85 112 C 200 54, 345 142, 485 82"
+                  fill="none"
+                  stroke="#F59E0B"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-dasharray="5 7"
+                  opacity="0.85"
+                />
+
+                <!-- Clean upright curved script -->
+                <text
+                  filter="url(#curve-shadow)"
+                  fill="#F8FAFC"
+                  font-family="'Caveat', cursive"
+                  font-weight="700"
+                  font-size="72"
+                  letter-spacing="2"
+                >
+                  <textPath href="#freehand-never-curve" startOffset="50%" text-anchor="middle">
+                    is never
+                  </textPath>
+                </text>
+              </svg>
             </div>
           </div>
         </div>
 
-        <!-- Right Editorial Margin Note, Line-Art Crest & Script Punchline -->
+        <!-- Right Bespoke Emblem, Unobstructed Margin Note & Script Punchline -->
         <div class="lg:col-span-3 relative z-20 flex flex-col justify-between lg:min-h-[670px] lg:pl-4">
           <div class="pt-2">
-            <!-- Bespoke Line-Art Film Crest SVG -->
-            <svg class="w-20 h-20 text-electricSoft/75 mb-5" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
-              <circle cx="40" cy="40" r="32" stroke-dasharray="2 3"/>
-              <path d="M22 46 C28 30, 52 30, 58 46" />
-              <path d="M28 52 C34 38, 46 38, 52 52" />
-              <polygon points="40,22 44,34 40,31 36,34" />
-              <line x1="16" y1="40" x2="64" y2="40" stroke-opacity="0.35"/>
-            </svg>
+            <div class="w-14 h-14 mb-5 text-electricSoft opacity-90">
+              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="40" cy="40" r="30" stroke-dasharray="2 3" />
+                <path d="M22 48 C30 28, 50 28, 58 48" />
+                <path d="M28 44 L40 24 L52 44" />
+                <circle cx="40" cy="21" r="2.5" fill="#F59E0B" stroke="none" />
+              </svg>
+            </div>
 
             <p class="font-serifBody text-lg sm:text-xl leading-relaxed text-muted">
-              Each edit is an encounter with attention — where retention does not fade, but compounds. We turn raw creator footage into unfair growth, so you never touch a timeline again.
+              You focus on filming and ideas—we handle the pacing, sound design, and thumbnail packaging so retention compounds on every upload.
             </p>
 
-            <!-- Studio Turnaround Metadata -->
-            <div class="mt-8 pt-4 border-t hairline flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
+            <div class="mt-6 pt-4 border-t hairline flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
               <span class="font-semibold text-crisp">TURNAROUND</span>
               <span class="text-electricSoft text-right">48 HRS<br />— ON SCHEDULE</span>
             </div>
@@ -303,10 +317,10 @@
 
           <!-- Bottom Right Overlapping Script + Display ("A Boring STORY") -->
           <div class="mt-10 lg:mt-0 text-left lg:text-right relative">
-            <span class="font-script text-5xl sm:text-6xl text-amberCta block -mb-2 sm:-mb-4 relative z-30 pr-2">
+            <span class="font-script font-bold text-5xl sm:text-6xl text-amberCta block -mb-2 sm:-mb-3 relative z-30 pr-2">
               A Boring
             </span>
-            <p class="hero-display text-[3.8rem] sm:text-[5rem] xl:text-[5.8rem] text-electricSoft uppercase select-none">
+            <p class="hero-display text-[3.8rem] sm:text-[5rem] xl:text-[5.8rem] text-electric uppercase select-none">
               STORY
             </p>
           </div>
@@ -316,210 +330,184 @@
     </section>
 
     <!-- =========================================================
-         SECTION 02 — CREATIVE NLE TIMELINE PLAYHEAD SCRUBBER
-         Replaces generic switch tab with a real draggable editing playhead
+         SECTION 02 — WHY CREATORS STALL
+         (INTERACTIVE NLE TIMELINE SCRUBBER)
          ========================================================= -->
     <section id="headache" class="border-t hairline py-20 sm:py-28 px-5 sm:px-10 max-w-[1380px] mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-        <!-- Left Framed Headache Photo with Live Timecode HUD -->
+        <!-- Left Video Monitor Frame Showing Raw-to-Graded Morph -->
         <div class="lg:col-span-5">
           <div class="bg-surface p-4 border border-white/15 rounded-xl shadow-2xl relative">
             <div class="aspect-[4/4.6] overflow-hidden bg-matte rounded-lg relative">
               <img
                 src="tharun-headache.png"
-                alt="Tharun Naik stressed over editing timeline"
+                alt="Tharun Naik raw cut to master grade monitor"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x700/19191D/F8FAFC?text=2AM+TIMELINE+HEADACHE';"
                 id="headache-photo"
-                class="w-full h-full object-cover object-center transition-all duration-500"
+                class="w-full h-full object-cover object-center transition-all duration-300"
               />
+              <div id="grade-overlay" class="absolute inset-0 bg-gradient-to-tr from-electric/25 via-transparent to-amberCta/20 mix-blend-overlay pointer-events-none transition-opacity duration-300"></div>
+
               <div class="absolute top-3 left-3 bg-matte/90 border border-white/15 text-crisp font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded">
-                EXHIBIT 02 &middot; <span id="scrubber-timecode" class="text-amberCta">00:02:14:08</span>
+                EXHIBIT 02 &middot; <span id="scrubber-timecode" class="text-amberCta">00:00:44:03</span>
               </div>
+
               <div id="headache-badge" class="absolute bottom-3 right-3 bg-electric text-crisp font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded shadow-lg">
                 MASTER CUT APPLIED
               </div>
             </div>
-            <div class="mt-3.5 flex items-center justify-between font-mono text-[11px] text-muted">
-              <span>SRC: FOUNDER_RAW_TAKE.MOV</span>
-              <span id="headache-status-tag" class="text-electricSoft font-bold">HOLD RATE: 84%</span>
+
+            <div class="mt-3 flex items-center justify-between font-mono text-[10px] text-muted">
+              <span id="monitor-lut-label">SRC: FOUNDER_RAW_TAKE.MOV</span>
+              <span id="headache-status-tag" class="text-electricSoft font-semibold">HOLD RATE: 84%</span>
             </div>
           </div>
         </div>
 
-        <!-- Right Editorial Copy + Interactive Timeline Scrubber -->
+        <!-- Right Copy + Interactive NLE Playhead Timeline Scrubber -->
         <div class="lg:col-span-7">
           <span class="font-mono text-xs uppercase tracking-[0.2em] text-electricSoft font-semibold">
             02 / WHY CREATORS STALL
           </span>
-          <h2 class="font-editorial font-bold text-4xl sm:text-6xl text-crisp mt-3 leading-[1.03] tracking-tight">
+          <h2 class="font-editorial font-bold text-4xl sm:text-5xl lg:text-6xl text-crisp mt-3 leading-[1.06]">
             You shouldn’t spend your weekend <span class="italic font-normal text-electricSoft">babysitting keyframes.</span>
           </h2>
           <p class="mt-5 font-serifBody text-xl sm:text-2xl text-muted leading-relaxed max-w-2xl">
             Drag the yellow playhead across the timeline below—watch how we transform a 2 AM raw-footage headache into an engineered, high-retention master cut.
           </p>
 
-          <!-- Interactive NLE Multi-Track Scrubber -->
-          <div class="mt-9 bg-surface border border-white/15 rounded-2xl p-6 sm:p-8 shadow-2xl">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+          <!-- Interactive NLE Multi-Track Timeline Box -->
+          <div class="mt-8 bg-surface border border-white/15 p-6 sm:p-8 rounded-2xl shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
               <div>
                 <span class="font-mono text-[10px] uppercase tracking-widest text-muted block">
                   DRAG PLAYHEAD TO SCRUB TIMELINE
                 </span>
-                <p id="scrubber-stage-title" class="font-editorial font-bold text-xl sm:text-2xl text-crisp mt-1">
+                <span id="scrubber-stage-title" class="font-editorial font-bold text-lg sm:text-xl text-crisp mt-0.5 block">
                   Stage 03: The Boring Edit Master Cut (84% Hook Hold)
-                </p>
+                </span>
               </div>
               <span id="scrubber-percent-pill" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-electric/20 text-electricSoft border border-electric/40">
-                100% POLISHED
+                99% POLISHED
               </span>
             </div>
 
-            <!-- Visual NLE Tracks + Draggable Playhead -->
-            <div class="mt-6 relative select-none">
-              <!-- Timeline Ruler Markers -->
-              <div class="flex justify-between font-mono text-[10px] text-muted mb-2 px-1">
+            <!-- Timeline Ruler & Tracks -->
+            <div class="relative bg-matte border border-white/10 rounded-xl p-4 select-none">
+              <div class="flex justify-between font-mono text-[9px] text-muted mb-2 px-1">
                 <span>0:00 RAW</span>
                 <span>0:03 HOOK</span>
                 <span>0:14 PACING</span>
                 <span>0:45 MASTER</span>
               </div>
 
-              <!-- Track Stack Container -->
-              <div class="relative bg-matte border border-white/10 rounded-xl p-3 space-y-2">
-                <!-- Video Track V1 -->
-                <div class="h-7 rounded bg-electric/20 border border-electric/40 flex items-center px-3 justify-between font-mono text-[10px]">
-                  <span class="text-electricSoft font-bold">V1 &middot; A-ROLL + KINETIC CUTS</span>
-                  <span class="text-crisp/70">4K 24FPS</span>
-                </div>
-                <!-- Audio Track A1 -->
-                <div class="h-7 rounded bg-amberCta/15 border border-amberCta/35 flex items-center px-3 justify-between font-mono text-[10px]">
-                  <span class="text-amberCta font-bold">A1 &middot; RISERS + SUB-BASS HIT</span>
-                  <span class="text-crisp/70">-6 LUFS</span>
-                </div>
-
-                <!-- Overlay Range Input Acting as Playhead -->
-                <input
-                  id="timeline-scrubber"
-                  type="range"
-                  min="0"
-                  max="100"
-                  value="85"
-                  oninput="scrubTimeline(this.value)"
-                  aria-label="Scrub Editing Timeline"
-                  class="nle-scrubber absolute inset-0 w-full h-full z-20"
-                />
+              <!-- Video Track V1 -->
+              <div class="h-7 rounded bg-electric/20 border border-electric/40 mb-2 px-3 flex items-center justify-between font-mono text-[10px]">
+                <span class="text-electricSoft font-semibold">V1 &middot; A-ROLL + KINETIC CUTS</span>
+                <span class="text-muted hidden sm:inline">4K 24FPS</span>
               </div>
+
+              <!-- Audio Track A1 -->
+              <div class="h-7 rounded bg-amberCta/15 border border-amberCta/35 px-3 flex items-center justify-between font-mono text-[10px]">
+                <span class="text-amberCta font-semibold">A1 &middot; RISERS + SUB-BASS HIT</span>
+                <span class="text-muted hidden sm:inline">-6 LUFS</span>
+              </div>
+
+              <!-- Interactive Range Scrubber Overlay -->
+              <input
+                id="timeline-scrubber"
+                type="range"
+                min="0"
+                max="100"
+                value="99"
+                oninput="scrubTimeline(this.value)"
+                aria-label="Scrub video timeline from raw cut to master edit"
+                class="nle-scrubber absolute inset-x-3 bottom-3 w-[calc(100%-1.5rem)] h-16 z-20"
+              />
             </div>
 
-            <!-- Live Telemetry Metrics Readout -->
-            <div class="mt-6 grid grid-cols-3 gap-3 pt-4 border-t border-white/10 font-mono">
-              <div class="bg-matte/80 p-3 rounded-lg border border-white/10">
-                <span class="text-[10px] text-muted block">0:03 HOOK HOLD</span>
-                <span id="metric-hook" class="text-lg sm:text-xl font-bold text-electricSoft mt-0.5 block">84%</span>
+            <!-- Clean 2-Card Retention Metrics (No "Your Edit Hrs") -->
+            <div class="mt-6 grid grid-cols-2 gap-3.5 pt-4 border-t border-white/10 font-mono">
+              <div class="bg-matte/85 p-4 rounded-xl border border-white/10">
+                <span class="text-[10px] text-muted uppercase block">0:03 HOOK HOLD</span>
+                <span id="metric-hook" class="text-2xl sm:text-3xl font-bold text-electricSoft mt-1 block">84%</span>
               </div>
-              <div class="bg-matte/80 p-3 rounded-lg border border-white/10">
-                <span class="text-[10px] text-muted block">AVG RETENTION</span>
-                <span id="metric-retention" class="text-lg sm:text-xl font-bold text-crisp mt-0.5 block">68%</span>
-              </div>
-              <div class="bg-matte/80 p-3 rounded-lg border border-white/10">
-                <span class="text-[10px] text-muted block">YOUR EDIT HRS</span>
-                <span id="metric-hours" class="text-lg sm:text-xl font-bold text-amberCta mt-0.5 block">0 HRS</span>
+              <div class="bg-matte/85 p-4 rounded-xl border border-white/10">
+                <span class="text-[10px] text-muted uppercase block">AVG RETENTION</span>
+                <span id="metric-retention" class="text-2xl sm:text-3xl font-bold text-crisp mt-1 block">68%</span>
               </div>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- =========================================================
-         SECTION 03 — 35MM CONTACT SHEET & DARKROOM GALLERY
+         SECTION 03 — CURATED STAGGERED GALLERY TRIPTYCH
+         ("Zero stock fluff. Pure story architecture.")
          ========================================================= -->
-    <section id="reel" class="border-t hairline py-20 sm:py-28 overflow-hidden">
-      <div class="max-w-[1380px] mx-auto px-5 sm:px-10 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-electricSoft font-semibold">
-            03 / STUDIO CONTACT SHEET
-          </span>
-          <h2 class="font-editorial font-bold text-4xl sm:text-6xl text-crisp mt-2 leading-[1.03] tracking-tight">
-            Frames That Hold <span class="font-script font-normal text-amberCta text-5xl sm:text-7xl">Attention</span>
-          </h2>
-        </div>
-        <p class="font-serifBody italic text-lg sm:text-xl text-muted max-w-md">
-          “Every cut is paced like a cinema trailer—built around Tharun’s real creator footage, studio setups, and retention arcs.”
-        </p>
-      </div>
-
-      <!-- Darkroom 35mm Filmstrip Bar -->
-      <div class="bg-surfaceDeep py-4 border-y border-white/15">
-        <div class="film-sprockets h-4 w-full opacity-75 mb-4"></div>
-
-        <div class="reel-wrapper select-none">
-          <div id="agency-reel-track" class="reel-track gap-8 px-6 items-center">
-            <!-- Populated dynamically with 35mm darkroom frames -->
-          </div>
-        </div>
-
-        <div class="film-sprockets h-4 w-full opacity-75 mt-4"></div>
-      </div>
-
-      <!-- Editorial Staggered Photo Triptych -->
-      <div class="max-w-[1380px] mx-auto px-5 sm:px-10 mt-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-4 md:-rotate-2 transition-transform duration-500 hover:rotate-0">
-          <div class="bg-surface p-3.5 border border-white/15 rounded-xl shadow-2xl">
-            <div class="aspect-[4/5] overflow-hidden bg-matte rounded-lg relative">
+    <section id="archive" class="border-t hairline py-20 sm:py-28 px-5 sm:px-10 max-w-[1380px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Left Tilted Gallery Frame -->
+        <div class="md:col-span-4">
+          <div class="bg-surface p-3.5 border border-white/15 rounded-xl -rotate-1 hover:rotate-0 transition-transform duration-500 shadow-2xl">
+            <div class="aspect-[4/4.8] overflow-hidden rounded-lg bg-matte relative">
               <img
                 src="tharun-studio.png"
-                alt="Studio Talking Head Framing"
-                onerror="this.onerror=null;this.src='https://placehold.co/500x625/19191D/F8FAFC?text=FRAME+01A';"
+                alt="Tharun Naik — Hook Pacing"
+                onerror="this.onerror=null;this.src='https://placehold.co/500x600/19191D/F8FAFC?text=HOOK+PACING';"
                 class="w-full h-full object-cover object-top"
               />
-              <span class="absolute bottom-3 left-3 bg-matte/90 border border-white/15 text-crisp font-mono text-[10px] px-2.5 py-1 rounded uppercase tracking-widest">
+              <span class="absolute bottom-3 left-3 bg-matte/90 border border-white/15 text-crisp font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded">
                 01A &middot; HOOK PACING
               </span>
             </div>
-            <div class="pt-3 flex items-center justify-between font-mono text-[10px] text-muted uppercase">
+            <div class="mt-3 flex justify-between font-mono text-[10px] text-muted">
               <span>1.4M+ ORGANIC REACH</span>
-              <span class="text-electricSoft font-bold">68% AVG RETENTION</span>
+              <span class="text-electricSoft font-semibold">68% AVG RETENTION</span>
             </div>
           </div>
         </div>
 
-        <div class="md:col-span-4 md:translate-y-6">
-          <div class="bg-gradient-to-br from-[#1F1A33] to-surface text-crisp p-6 sm:p-8 rounded-2xl shadow-2xl border border-electric/40">
-            <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-amberCta font-bold">
+        <!-- Center Editorial Curator Card -->
+        <div class="md:col-span-4">
+          <div class="bg-gradient-to-b from-electric/20 to-surface border border-electric/40 rounded-2xl p-8 sm:p-10 shadow-2xl">
+            <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-amberCta font-bold">
               CURATOR’S NOTE &middot; ARCHIVE 2026
-            </p>
-            <h3 class="font-editorial font-bold text-3xl sm:text-4xl mt-3 leading-tight">
-              Zero stock fluff. Pure story architecture.
+            </span>
+            <h3 class="font-editorial font-bold text-3xl sm:text-4xl text-crisp mt-3 leading-[1.08]">
+              Zero stock fluff.<br />Pure story architecture.
             </h3>
             <p class="mt-4 font-serifBody text-lg sm:text-xl text-muted leading-relaxed">
               We treat every YouTube essay, founder breakdown, and vertical reel like a museum piece—custom sound design, bespoke typography, and razor-sharp narrative tension from frame one.
             </p>
-            <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between font-mono text-[11px]">
+            <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between font-mono text-[11px]">
               <span class="text-muted">EDITION: LIMITED</span>
-              <a href="#studio-console" class="text-amberCta font-bold uppercase tracking-widest hover:underline">Snap Slate &rarr;</a>
+              <a href="#studio-console" class="text-amberCta font-bold hover:text-crisp transition-colors">
+                SNAP SLATE &rarr;
+              </a>
             </div>
           </div>
         </div>
 
-        <div class="md:col-span-4 md:rotate-2 transition-transform duration-500 hover:rotate-0">
-          <div class="bg-surface p-3.5 border border-white/15 rounded-xl shadow-2xl">
-            <div class="aspect-[4/5] overflow-hidden bg-matte rounded-lg relative">
+        <!-- Right Tilted Gallery Frame -->
+        <div class="md:col-span-4">
+          <div class="bg-surface p-3.5 border border-white/15 rounded-xl rotate-1 hover:rotate-0 transition-transform duration-500 shadow-2xl">
+            <div class="aspect-[4/4.8] overflow-hidden rounded-lg bg-matte relative">
               <img
                 src="tharun-hero.png"
-                alt="Brand Storytelling & Outdoor Cinema"
-                onerror="this.onerror=null;this.src='https://placehold.co/500x625/19191D/A78BFA?text=FRAME+02B';"
+                alt="Tharun Naik — Flagship VSL"
+                onerror="this.onerror=null;this.src='https://placehold.co/500x600/19191D/F8FAFC?text=FLAGSHIP+VSL';"
                 class="w-full h-full object-cover object-top"
               />
-              <span class="absolute bottom-3 left-3 bg-electric text-crisp font-mono text-[10px] px-2.5 py-1 rounded uppercase tracking-widest">
+              <span class="absolute bottom-3 left-3 bg-electric text-crisp font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded">
                 02B &middot; FLAGSHIP VSL
               </span>
             </div>
-            <div class="pt-3 flex items-center justify-between font-mono text-[10px] text-muted uppercase">
+            <div class="mt-3 flex justify-between font-mono text-[10px] text-muted">
               <span>4.8X LAUNCH CONVERSION</span>
-              <span class="text-amberCta font-bold">846K+ SUB SCALE</span>
+              <span class="text-amberCta font-semibold">846K+ SUB SCALE</span>
             </div>
           </div>
         </div>
@@ -527,8 +515,8 @@
     </section>
 
     <!-- =========================================================
-         SECTION 04 — FUSION OF OPTION 01 + OPTION 03:
-         SNAPPING CLAPPER-RENDER CONSOLE + VIP VIEWFINDER PASS
+         SECTION 04 — MASTER SLATE & VIP PASS
+         (SNAPPING CLAPPERBOARD + VIP VIEWFINDER MONITOR)
          ========================================================= -->
     <section id="studio-console" class="border-t hairline py-20 sm:py-28 px-5 sm:px-10 max-w-[1380px] mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
@@ -537,7 +525,7 @@
             04 / MASTER SLATE &amp; VIP PASS
           </span>
           <h2 class="font-editorial font-bold text-4xl sm:text-6xl text-crisp mt-2 leading-[1.03]">
-            Call <span class="font-script font-normal text-amberCta text-5xl sm:text-7xl">Action</span> &amp; Export.
+            Call <span class="font-script font-bold text-amberCta text-5xl sm:text-7xl">Action</span> &amp; Export.
           </h2>
         </div>
         <p class="font-serifBody text-xl text-muted max-w-md">
@@ -549,14 +537,10 @@
 
         <!-- LEFT 7 COLS: HINGED CLAPPERBOARD + NLE MASTER RENDER CONSOLE -->
         <div class="lg:col-span-7">
-          <!-- Hinged Top Clapper Stick (Snaps on selection) -->
           <div id="clapper-arm" class="h-9 w-full clapper-stripes rounded-t-xl border-2 border-white/20 origin-bottom-left transition-transform"></div>
-          <!-- Static Lower Clapper Strip -->
           <div class="h-8 w-full clapper-stripes border-x-2 border-b-2 border-white/20"></div>
 
-          <!-- NLE Console Body -->
           <div class="bg-surface border-x-2 border-b-2 border-white/15 rounded-b-2xl overflow-hidden shadow-2xl">
-            <!-- NLE Sequence Header -->
             <div class="bg-matte px-5 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
@@ -568,7 +552,6 @@
             </div>
 
             <div class="p-6 sm:p-8">
-              <!-- Production Slate Metadata -->
               <div class="grid grid-cols-3 border-b border-white/10 pb-4 font-mono text-xs">
                 <div>
                   <span class="text-muted block text-[10px]">AGENCY</span>
@@ -584,7 +567,7 @@
                 </div>
               </div>
 
-              <!-- Interactive Take / Preset Selector -->
+              <!-- Interactive Take Selector -->
               <div class="mt-6">
                 <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-3">
                   SELECT TAKE TO SNAP SLATE &amp; CONFIGURE RENDER:
@@ -639,39 +622,36 @@
 
         <!-- RIGHT 5 COLS: HANGING VIP LANYARD PASS + NLE VIEWFINDER MONITOR -->
         <div class="lg:col-span-5 flex flex-col items-center">
-          <!-- Lanyard Clip -->
           <div class="w-16 h-8 bg-electric rounded-t-lg flex items-center justify-center shadow-lg">
             <div class="w-8 h-1.5 bg-matte rounded-full"></div>
           </div>
           <div class="w-6 h-4 bg-zinc-700 rounded-b"></div>
 
-          <!-- Hanging VIP Pass + Director Viewfinder Card -->
-          <div class="vip-lanyard-card w-full max-w-[360px] rounded-2xl border border-electric/45 p-6 relative overflow-hidden">
+          <div class="vip-lanyard-card w-full max-w-[380px] rounded-2xl border border-electric/45 p-6 relative overflow-hidden">
             <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-electricSoft mb-4">
               <span id="pass-hud-header">ALL-ACCESS &middot; REC.709</span>
               <span class="text-amberCta font-bold">● LIVE</span>
             </div>
 
             <!-- Director Viewfinder Monitor Frame -->
-            <div class="rounded-xl overflow-hidden border border-white/15 bg-matte relative aspect-[4/3]">
+            <div class="rounded-xl overflow-hidden border border-white/15 bg-black relative aspect-[4/3]">
               <img
                 id="pass-monitor-img"
-                src="tharun-studio.png"
-                alt="Tharun Naik Director Monitor"
-                onerror="this.onerror=null;this.src='https://placehold.co/440x330/19191D/F8FAFC?text=THARUN+VIP+POD';"
-                class="w-full h-full object-cover object-top transition-all duration-500"
+                src="take-custom.png"
+                alt="Custom Edits Director Monitor"
+                onerror="this.onerror=null;this.src='https://placehold.co/440x330/19191D/F8FAFC?text=CUSTOM+EDITS';"
+                class="w-full h-full object-contain transition-all duration-500"
               />
-              <!-- NLE Viewfinder Crosshair HUD -->
-              <div class="absolute inset-2.5 border border-white/25 pointer-events-none flex flex-col justify-between p-2 font-mono text-[9px]">
+              <div class="absolute inset-2 border border-white/20 pointer-events-none flex flex-col justify-between p-2 font-mono text-[9px]">
                 <div class="flex justify-between text-crisp/90">
-                  <span>SRC: THARUN_CAM_A</span>
-                  <span class="text-amberCta font-bold">PRO-RES 422</span>
+                  <span id="pass-src-label" class="bg-black/70 px-1.5 py-0.5 rounded">SRC: CUSTOM_EDITS_MASTER</span>
+                  <span class="bg-black/70 px-1.5 py-0.5 rounded text-amberCta font-bold">PRO-RES 422</span>
                 </div>
                 <div class="flex justify-between items-end">
                   <span id="pass-badge-tag" class="bg-electric text-crisp uppercase tracking-widest px-2 py-0.5 rounded">
                     SIGNED BY THARUN’S POD
                   </span>
-                  <span class="text-crisp/75">24FPS</span>
+                  <span class="bg-black/70 px-1.5 py-0.5 rounded text-crisp/80">24FPS</span>
                 </div>
               </div>
             </div>
@@ -687,7 +667,7 @@
               </div>
             </div>
 
-            <!-- Pass Title, Price & Bright Amber CTA -->
+            <!-- Pass Title & Bright Amber CTA -->
             <div class="mt-5 pt-4 border-t border-white/10">
               <div class="flex items-baseline justify-between gap-2">
                 <h3 id="pass-title" class="font-editorial font-bold text-2xl text-crisp">
@@ -704,10 +684,10 @@
 
             <button
               id="pass-lock-btn"
-              onclick="openBookingModal('Take 03 — Custom Pod With Tharun')"
+              onclick="openBookingModal('Take 03 — Custom Edits (Direct w/ Tharun)')"
               class="mt-5 w-full py-3.5 rounded-xl bg-amberCta hover:bg-amberHover text-matte font-mono text-xs uppercase tracking-[0.18em] font-bold transition-all shadow-lg shadow-amberCta/25"
             >
-              Lock Take &amp; Book Call &rarr;
+              LOCK TAKE &amp; BOOK CALL &rarr;
             </button>
           </div>
         </div>
@@ -720,14 +700,14 @@
   <footer class="border-t hairline py-12 px-5 sm:px-10 max-w-[1380px] mx-auto">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-4">
-        <span class="font-script text-3xl text-crisp">The Boring Edit</span>
+        <span class="font-script font-bold text-3xl text-crisp">The Boring Edit</span>
         <span class="font-mono text-[11px] uppercase tracking-widest text-muted">
           &middot; BANGALORE &amp; WORLDWIDE
         </span>
       </div>
       <div class="flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-muted">
         <a href="https://tharunspeaks.in" target="_blank" rel="noopener" class="hover:text-electricSoft transition-colors">Tharun Speaks</a>
-        <a href="#studio-console" class="hover:text-amberCta transition-colors">Book Slot</a>
+        <a href="#studio-console" class="hover:text-amberCta transition-colors">Lock a Take</a>
       </div>
     </div>
   </footer>
@@ -781,104 +761,45 @@
       const pillEl = document.getElementById('scrubber-percent-pill');
       const metricHook = document.getElementById('metric-hook');
       const metricRetention = document.getElementById('metric-retention');
-      const metricHours = document.getElementById('metric-hours');
       const photoEl = document.getElementById('headache-photo');
+      const gradeOverlay = document.getElementById('grade-overlay');
+      const lutLabel = document.getElementById('monitor-lut-label');
 
-      // Calculate dynamic metrics from 0 (DIY 2AM Headache) to 100 (Master Cut)
-      const hookVal = Math.round(41 + (progress / 100) * 43);
-      const retVal = Math.round(29 + (progress / 100) * 39);
-      const hrsVal = Math.max(0, Math.round(18 * (1 - progress / 100)));
+      const grayPct = Math.max(0, Math.round(100 - progress * 1.15));
+      const satPct = Math.round(80 + (progress / 100) * 45);
+      const contrastPct = Math.round(95 + (progress / 100) * 20);
+      photoEl.style.filter = `grayscale(${grayPct}%) saturate(${satPct}%) contrast(${contrastPct}%)`;
+      gradeOverlay.style.opacity = (progress / 100).toFixed(2);
 
+      const hookVal = Math.round(42 + (progress / 100) * 42);
+      const retVal = Math.round(31 + (progress / 100) * 37);
       metricHook.textContent = hookVal + '%';
       metricRetention.textContent = retVal + '%';
-      metricHours.textContent = hrsVal + ' HRS';
-      pillEl.textContent = progress + '% POLISHED';
       statusTagEl.textContent = 'HOLD RATE: ' + hookVal + '%';
 
-      const secs = String(Math.floor((progress / 100) * 45)).padStart(2, '0');
+      const secs = String(Math.floor((progress / 100) * 44)).padStart(2, '0');
       const frames = String(progress % 24).padStart(2, '0');
       timecodeEl.textContent = `00:00:${secs}:${frames}`;
 
-      if (progress < 35) {
-        titleEl.textContent = 'Stage 01: DIY 2 AM Raw Timeline (High Drop-Off)';
-        badgeEl.textContent = 'UNEDITED RAW FOOTAGE';
+      if (progress < 34) {
+        titleEl.textContent = 'Stage 01: Raw Footage Cut (Unpaced & Ungraded)';
+        pillEl.textContent = Math.max(12, progress) + '% POLISHED';
+        badgeEl.textContent = '0:03 PATTERN INTERRUPT';
         badgeEl.className = 'absolute bottom-3 right-3 bg-rose-600 text-crisp font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded shadow-lg';
-        photoEl.classList.add('grayscale');
-      } else if (progress < 75) {
-        titleEl.textContent = 'Stage 02: Hook Restructuring & Sonic Pacing';
-        badgeEl.textContent = 'PACING PASS IN PROGRESS';
-        badgeEl.className = 'absolute bottom-3 right-3 bg-amberCta text-matte font-mono text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded shadow-lg';
-        photoEl.classList.remove('grayscale');
+        lutLabel.textContent = 'SRC: FOUNDER_RAW_TAKE.MOV';
+      } else if (progress < 72) {
+        titleEl.textContent = 'Stage 02: Studio Rhythm & Pacing (J-Cuts + SFX)';
+        pillEl.textContent = progress + '% POLISHED';
+        badgeEl.textContent = 'J-CUTS + SFX LAYER';
+        badgeEl.className = 'absolute bottom-3 right-3 bg-electric text-crisp font-mono text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded shadow-lg';
+        lutLabel.textContent = 'PASS: RHYTHM_SFX_MIX_V2';
       } else {
         titleEl.textContent = 'Stage 03: The Boring Edit Master Cut (84% Hook Hold)';
+        pillEl.textContent = progress + '% POLISHED';
         badgeEl.textContent = 'MASTER CUT APPLIED';
         badgeEl.className = 'absolute bottom-3 right-3 bg-electric text-crisp font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded shadow-lg';
-        photoEl.classList.remove('grayscale');
+        lutLabel.textContent = 'SRC: FOUNDER_RAW_TAKE.MOV';
       }
-    }
-
-    // SECTION 03 — Moving 35mm Filmstrip Visual Frames
-    const reelItems = [
-      {
-        frame: 'FRAME 01A',
-        img: 'tharun-hero.png',
-        fallback: 'https://placehold.co/480x320/19191D/F8FAFC?text=01A+STORY+ARC',
-        title: 'Documentary Storytelling',
-        metric: '1.4M+ AVG CAMPAIGN VIEWS'
-      },
-      {
-        frame: 'FRAME 02B',
-        img: 'tharun-studio.png',
-        fallback: 'https://placehold.co/480x320/19191D/A78BFA?text=02B+TALKING+HEAD',
-        title: 'High-Trust Founder Cuts',
-        metric: '+42K SUBS IN 60 DAYS'
-      },
-      {
-        frame: 'FRAME 03C',
-        img: 'tharun-headache.png',
-        fallback: 'https://placehold.co/480x320/19191D/F59E0B?text=03C+RETENTION+FIX',
-        title: 'Zero-Burnout Pipeline',
-        metric: '48-HR MASTER DELIVERY'
-      },
-      {
-        frame: 'FRAME 04D',
-        img: 'tharun-studio.png',
-        fallback: 'https://placehold.co/480x320/19191D/A78BFA?text=04D+HOOK+LAB',
-        title: 'First-3-Second Hook Lab',
-        metric: '68.4% AVG 30S RETENTION'
-      },
-      {
-        frame: 'FRAME 05E',
-        img: 'tharun-hero.png',
-        fallback: 'https://placehold.co/480x320/19191D/F8FAFC?text=05E+LAUNCH+VSL',
-        title: 'Cohort & Launch VSLs',
-        metric: '4.8X LANDING PAGE LIFT'
-      }
-    ];
-
-    function initReel() {
-      const track = document.getElementById('agency-reel-track');
-      const doubled = [...reelItems, ...reelItems];
-      track.innerHTML = doubled.map((item) => `
-        <figure class="w-72 sm:w-80 shrink-0 bg-surface border border-white/15 rounded-xl p-3 text-crisp">
-          <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-amberCta mb-2">
-            <span>KODAK 400TX &middot; ${item.frame}</span>
-            <span>● REC</span>
-          </div>
-          <div class="aspect-[16/10] overflow-hidden bg-matte rounded-lg relative">
-            <img
-              src="${item.img}"
-              alt="${item.title}"
-              onerror="this.onerror=null;this.src='${item.fallback}';"
-              class="w-full h-full object-cover object-top contrast-110 hover:scale-105 transition-transform duration-500"
-            />
-          </div>
-          <figcaption class="mt-3 flex items-baseline justify-between gap-2">
-            <span class="font-editorial font-bold text-lg text-crisp">${item.title}</span>
-            <span class="font-mono text-[9px] text-electricSoft uppercase tracking-wider shrink-0">${item.metric}</span>
-          </figcaption>
-        </figure>
-      `).join('');
     }
 
     // SECTION 04 — Combined Clapperboard + NLE Render Console + VIP Pass
@@ -887,43 +808,46 @@
         code: 'TAKE 01 · HOOK ENGINE',
         summary: '16 high-retention Reels, Shorts & X videos monthly—complete with hook rewrites, kinetic typography, and punchy sonic risers.',
         specs: ['✓ 16 Vertical Cuts / Mo', '✓ Hook Script Rewrites', '✓ 48-Hr Turnaround'],
-        hud: 'PRESET: VERTICAL ENGINE',
-        img: 'tharun-headache.png',
+        hud: 'PRESET: HOOK ENGINE',
+        srcLabel: 'SRC: HOOK_ENGINE_9X16',
+        img: 'take-hook.png',
         badge: '48H FAST-TRACK',
         retention: 'PEAK HOLD: 82%',
         waveMult: 0.78,
-        title: 'Daily Hook Engine',
+        title: 'Hook Engine',
         price: '$1,200/MO',
         note: 'Send raw talking-head clips, get scroll-stopping vertical edits delivered in 48 hours.',
-        modalLabel: 'Take 01 — Daily Hook Engine ($1,200/mo)'
+        modalLabel: 'Take 01 — Hook Engine ($1,200/mo)'
       },
       flagship: {
         code: 'TAKE 02 · FLAGSHIP YT',
         summary: '4 documentary YouTube long-form edits + 12 viral vertical cuts + A/B tested packaging built directly on Tharun’s playbook.',
         specs: ['✓ 4 Long-Form Docs', '✓ 12 Vertical Cuts', '✓ Thumbnail Packaging'],
-        hud: 'PRESET: FLAGSHIP YOUTUBE',
-        img: 'tharun-hero.png',
+        hud: 'PRESET: FLAGSHIP YT',
+        srcLabel: 'SRC: FLAGSHIP_YT_4K',
+        img: 'take-flagship.png',
         badge: 'MOST REQUESTED',
         retention: 'AVG WATCH: 68%',
         waveMult: 0.88,
-        title: 'Flagship Growth Pass',
+        title: 'Flagship YT',
         price: '$2,400/MO',
         note: 'Complete long-form storytelling, custom sound design, and packaging built for channel scale.',
-        modalLabel: 'Take 02 — Flagship Growth Pass ($2,400/mo)'
+        modalLabel: 'Take 02 — Flagship YT ($2,400/mo)'
       },
       custom: {
         code: 'TAKE 03 · CUSTOM POD',
         summary: 'Dedicated creative pod directed alongside Tharun—built for high-stakes cohort launches, founder personal brands, and end-to-end channel dominance.',
         specs: ['✓ Direct Creative Direction', '✓ Launch VSL + Page Assets', '✓ 2 Founder Slots Open'],
         hud: 'ALL-ACCESS · REC.709',
-        img: 'tharun-studio.png',
+        srcLabel: 'SRC: CUSTOM_EDITS_MASTER',
+        img: 'take-custom.png',
         badge: 'SIGNED BY THARUN’S POD',
         retention: 'PEAK HOLD: 86%',
         waveMult: 1.0,
         title: 'Custom Pod Edition',
         price: 'CUSTOM',
         note: 'Zero templates. Built from scratch around your offer, voice, and retention goals.',
-        modalLabel: 'Take 03 — Custom Pod With Tharun'
+        modalLabel: 'Take 03 — Custom Edits (Direct w/ Tharun)'
       }
     };
 
@@ -941,13 +865,11 @@
       const take = masterTakes[key];
       if (!take) return;
 
-      // Snap the hinged clapperboard arm
       const arm = document.getElementById('clapper-arm');
       arm.classList.remove('clap-animate');
       void arm.offsetWidth;
       arm.classList.add('clap-animate');
 
-      // Highlight selected take button
       ['vertical', 'flagship', 'custom'].forEach((k) => {
         const btn = document.getElementById('take-btn-' + k);
         if (k === key) {
@@ -957,7 +879,6 @@
         }
       });
 
-      // Update left NLE slate console
       document.getElementById('console-take-code').textContent = take.code;
       document.getElementById('console-summary').textContent = take.summary;
       document.getElementById('console-specs').innerHTML = take.specs.map((s, idx) => {
@@ -965,8 +886,8 @@
         return `<span class="px-3 py-1.5 rounded-lg bg-matte border border-white/10 ${accent}">${s}</span>`;
       }).join('');
 
-      // Update right VIP Viewfinder Pass
       document.getElementById('pass-hud-header').textContent = take.hud;
+      document.getElementById('pass-src-label').textContent = take.srcLabel;
       document.getElementById('pass-monitor-img').src = take.img;
       document.getElementById('pass-badge-tag').textContent = take.badge;
       document.getElementById('pass-retention-readout').textContent = take.retention;
@@ -974,8 +895,7 @@
       document.getElementById('pass-price').textContent = take.price;
       document.getElementById('pass-note').textContent = take.note;
 
-      const lockBtn = document.getElementById('pass-lock-btn');
-      lockBtn.setAttribute('onclick', `openBookingModal('${take.modalLabel}')`);
+      document.getElementById('pass-lock-btn').setAttribute('onclick', `openBookingModal('${take.modalLabel}')`);
 
       renderPassWaveform(take.waveMult);
     }
@@ -997,8 +917,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      scrubTimeline(85);
-      initReel();
+      scrubTimeline(99);
       renderPassWaveform(1.0);
     });
   </script>
