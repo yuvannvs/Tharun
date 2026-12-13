@@ -57,7 +57,7 @@
       line-height: 0.92;
     }
 
-    /* Perforated scalloped ticket stub (bottom-left Dribbble signature) */
+    /* Perforated scalloped ticket stub (Hero bottom-left Dribbble signature) */
     .ticket-stub {
       background: linear-gradient(160deg, #1E1B2E 0%, #16161A 100%);
       color: #F8FAFC;
@@ -87,7 +87,7 @@
       transform: translateY(-4px) scale(1.01);
     }
 
-    /* Freehand SVG curve gentle float */
+    /* Freehand curved "is never" gentle float */
     @keyframes floatCurve {
       0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
       50% { transform: translateY(-5px) rotate(-0.5deg); }
@@ -96,7 +96,70 @@
       animation: floatCurve 6s ease-in-out infinite;
     }
 
-    /* Clapperboard diagonal stripes & snap animation */
+    /* Darkroom translucent masking tape strip (Section 02 Proof) */
+    .darkroom-tape {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24) 0%, rgba(248, 250, 252, 0.14) 100%);
+      backdrop-filter: blur(4px);
+      border-left: 1px dashed rgba(248, 250, 252, 0.28);
+      border-right: 1px dashed rgba(248, 250, 252, 0.28);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Perforated scalloped thermal studio receipt (Section 02 Locked In) */
+    .thermal-receipt {
+      background: linear-gradient(180deg, #1B1B20 0%, #141418 100%);
+      position: relative;
+      -webkit-mask-image:
+        radial-gradient(circle at 12px 0, transparent 6px, black 6.5px),
+        radial-gradient(circle at 12px 100%, transparent 6px, black 6.5px);
+      mask-image:
+        radial-gradient(circle at 12px 0, transparent 6px, black 6.5px),
+        radial-gradient(circle at 12px 100%, transparent 6px, black 6.5px);
+      -webkit-mask-size: 24px 51%, 24px 51%;
+      mask-size: 24px 51%, 24px 51%;
+      -webkit-mask-position: top left, bottom left;
+      mask-position: top left, bottom left;
+      -webkit-mask-repeat: repeat-x, repeat-x;
+      mask-repeat: repeat-x, repeat-x;
+    }
+
+    /* Distressed Rubber Ink Stamp Impact Animation */
+    @keyframes stampSlam {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.8) rotate(-18deg);
+      }
+      55% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.95) rotate(-10deg);
+      }
+      78% {
+        transform: translate(-50%, -50%) scale(1.02) rotate(-12deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(-11deg);
+      }
+    }
+
+    .ink-stamp-active {
+      animation: stampSlam 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .ink-stamp-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.8) rotate(-18deg);
+    }
+
+    .receipt-row-dimmed {
+      opacity: 0.32;
+      text-decoration: line-through;
+      text-decoration-color: rgba(167, 139, 250, 0.8);
+      transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Clapperboard diagonal stripes & snap animation (Section 04) */
     .clapper-stripes {
       background: repeating-linear-gradient(
         -55deg,
@@ -133,8 +196,7 @@
 
     .cinema-frame-morph {
       transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1),
-                  height 650ms cubic-bezier(0.22, 1, 0.36, 1),
-                  max-height 650ms cubic-bezier(0.22, 1, 0.36, 1);
+                  height 650ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: width, height;
     }
 
@@ -173,16 +235,16 @@
   <div id="nav-drawer" class="hidden max-w-[1380px] mx-auto px-5 sm:px-10 pb-6">
     <div class="border-y hairline py-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted">
       <a href="#hero" class="hover:text-electricSoft transition-colors">01 / Exhibition Cover</a>
-      <a href="#headache" class="hover:text-electricSoft transition-colors">02 / Hook &amp; Packaging Rewrite</a>
-      <a href="#archive" class="hover:text-electricSoft transition-colors">03 / Story Architecture</a>
+      <a href="#headache" class="hover:text-electricSoft transition-colors">02 / Studio Time-Receipt</a>
+      <a href="#reel" class="hover:text-electricSoft transition-colors">03 / Studio Contact Sheet</a>
       <a href="#studio-console" class="hover:text-amberCta transition-colors">04 / Master Slate &amp; VIP Pass</a>
     </div>
   </div>
 
   <main>
     <!-- =========================================================
-         SECTION 01 — DRIBBBLE EDITORIAL HERO COVER (DARK SUITE)
-         Reads naturally: "THE EDIT" -> curved "is never" -> "A Boring STORY"
+         SECTION 01 — EDITORIAL EXHIBITION HERO
+         Reads naturally: "THE EDIT is never A Boring STORY"
          ========================================================= -->
     <section id="hero" class="max-w-[1380px] mx-auto px-5 sm:px-10 pt-4 pb-20 sm:pb-28 relative">
       <!-- Subtle Electric Purple Ambient Spotlight -->
@@ -190,7 +252,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
 
-        <!-- Left Towering Electric Purple Typography + Value Prop + Perforated Ticket Stub -->
+        <!-- Left Towering Electric Purple Typography + Perforated Ticket Stub -->
         <div class="lg:col-span-5 relative z-20 flex flex-col justify-between lg:min-h-[670px]">
           <div class="pt-2 sm:pt-6">
             <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-muted block mb-4">
@@ -199,22 +261,15 @@
             <h1 class="hero-display text-[4.4rem] sm:text-[6.2rem] xl:text-[7.2rem] text-electricSoft uppercase select-none">
               THE<br />EDIT
             </h1>
-            <p class="mt-5 font-serifBody text-lg sm:text-xl text-muted max-w-sm leading-relaxed">
-              End-to-end YouTube documentaries &amp; high-retention vertical edits engineered around Tharun’s playbook.
-            </p>
-            <span class="sm:hidden font-script text-4xl text-crisp block mt-3 -rotate-2">
-              is never...
-            </span>
           </div>
 
-          <!-- Bottom-Left Scalloped Ticket Stub (Dribbble Signature) -->
+          <!-- Bottom-Left Scalloped Ticket Stub -->
           <div class="mt-10 lg:mt-0 max-w-[270px]">
             <div class="ticket-stub pt-5 pb-4 px-5 border-x border-b border-electric/35 shadow-2xl">
               <button onclick="openBookingModal('Priority Channel Audit')" class="w-full text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-amberCta hover:text-crisp transition-colors pb-4 block">
                 BOOK AUDIT &rarr;
               </button>
               <div class="ticket-perforation pt-4">
-                <!-- Framed Studio Portrait inside Ticket -->
                 <div class="p-1 bg-gradient-to-br from-electric via-electricSoft to-amberCta rounded-[3px]">
                   <div class="bg-matte p-1">
                     <img
@@ -234,7 +289,7 @@
           </div>
         </div>
 
-        <!-- Center Editorial Portrait + Single Freehand Curved "is never" -->
+        <!-- Center Editorial Portrait + Curved Freehand "is never" Sweep -->
         <div class="lg:col-span-4 relative flex justify-center items-center my-4 lg:my-0">
           <div class="relative w-full max-w-[420px] aspect-[3/4.1] bg-surface border border-white/15 p-3 gallery-portrait z-10">
             <div class="w-full h-full overflow-hidden bg-matte relative">
@@ -247,32 +302,19 @@
               <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-matte via-matte/55 to-transparent pointer-events-none"></div>
             </div>
 
-            <!-- Single Clean Freehand Curved "is never" Connecting Left & Right -->
-            <div class="hidden sm:block freehand-curve-wrap absolute -left-20 -right-20 bottom-6 z-30 pointer-events-none select-none">
+            <!-- Organic Freehand Curved SVG/Script Sweeping Across Lower Portrait -->
+            <div class="freehand-curve-wrap absolute -left-8 -right-12 sm:-left-16 sm:-right-24 bottom-5 sm:bottom-7 z-30 pointer-events-none select-none">
               <svg viewBox="0 0 560 150" class="w-full h-auto overflow-visible" aria-label="is never">
                 <defs>
-                  <path id="freehand-never-curve" d="M 45 100 C 175 35, 345 130, 515 62" fill="none" />
-                  <filter id="curve-shadow" x="-15%" y="-15%" width="130%" height="130%">
-                    <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#121212" flood-opacity="0.95" />
+                  <path id="neverArcPath" d="M 35 122 Q 275 42 525 104" />
+                  <filter id="neverGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#121212" flood-opacity="0.92" />
                   </filter>
                 </defs>
-                <path
-                  d="M 85 112 C 200 54, 345 142, 485 82"
-                  fill="none"
-                  stroke="#F59E0B"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-dasharray="5 7"
-                  opacity="0.85"
-                />
-                <text
-                  filter="url(#curve-shadow)"
-                  fill="#F8FAFC"
-                  font-family="'Great Vibes', cursive"
-                  font-size="74"
-                  letter-spacing="1"
-                >
-                  <textPath href="#freehand-never-curve" startOffset="50%" text-anchor="middle">
+                <!-- Subtle Dashed Editorial Motion Trail -->
+                <path d="M 55 130 Q 275 56 505 112" fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="5 6" opacity="0.7" />
+                <text filter="url(#neverGlow)" fill="#F8FAFC" font-family="'Great Vibes', cursive" font-size="68" letter-spacing="1.5">
+                  <textPath href="#neverArcPath" startOffset="50%" text-anchor="middle">
                     is never
                   </textPath>
                 </text>
@@ -294,7 +336,7 @@
             </svg>
 
             <p class="font-serifBody text-lg sm:text-xl leading-relaxed text-muted">
-              You focus on filming and ideas—we handle the pacing, sound design, and thumbnail packaging so retention compounds on every upload.
+              Each edit is an encounter with attention — where retention does not fade, but compounds. We turn raw creator footage into unfair growth, so you never touch a timeline again.
             </p>
 
             <!-- Studio Turnaround Metadata -->
@@ -319,123 +361,149 @@
     </section>
 
     <!-- =========================================================
-        <!-- Left Framed Exhibit Monitor (Pre-stacked RAW + PACKAGED layers with 650ms cinema crossfade) -->
-        <div class="lg:col-span-5">
-          <div class="bg-surface p-4 border border-white/15 rounded-xl shadow-2xl relative">
-            <div class="aspect-[4/4.6] overflow-hidden bg-black rounded-lg relative">
-              <!-- Layer 1: Raw Upload Image -->
-              <img
-                id="exhibit-img-before"
-                src="tharun-headache.png"
-                alt="Tharun Naik 2 AM Editing Headache"
-                onerror="this.onerror=null;this.src='https://placehold.co/600x700/19191D/F8FAFC?text=2AM+RAW+UPLOAD';"
-                class="cinema-crossfade absolute inset-0 w-full h-full object-cover object-center grayscale contrast-95 opacity-0 scale-105 pointer-events-none"
-              />
-              <!-- Layer 2: Master Packaged Image -->
-              <img
-                id="exhibit-img-after"
-                src="take-flagship.png"
-                alt="Flagship YT Master Packaging"
-                onerror="this.onerror=null;this.src='https://placehold.co/600x700/19191D/A78BFA?text=FLAGSHIP+YT+MASTER';"
-                class="cinema-crossfade absolute inset-0 w-full h-full object-contain object-center opacity-100 scale-100"
-              />
+         SECTION 02 — LOCKED IN: THE PERFORATED STUDIO TIME-RECEIPT
+         Asymmetric 12-col spread: Darkroom Proof + Thermal Time Log & Rubber Stamp
+         ========================================================= -->
+    <section id="headache" class="border-t hairline py-20 sm:py-28 px-5 sm:px-10 max-w-[1380px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-              <div class="absolute top-3 left-3 z-10 bg-matte/90 border border-white/15 text-crisp font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded">
-                EXHIBIT 02 &middot; <span id="packaging-mode-tag" class="text-amberCta transition-colors duration-500">MASTER PACKAGED</span>
-              </div>
-              <div id="packaging-badge" class="absolute bottom-3 right-3 z-10 bg-electric text-crisp font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded shadow-lg transition-all duration-500">
-                11.4% CTR &middot; 84% HOOK
-              </div>
+        <!-- LEFT 5 COLUMNS: EDITORIAL COPY + TILTED DARKROOM PROOF WITH MASKING TAPE -->
+        <div class="lg:col-span-5">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-electricSoft font-semibold">
+            02 / WHY CREATORS STALL
+          </span>
+          <h2 class="font-editorial font-bold text-4xl sm:text-5xl xl:text-[3.45rem] text-crisp mt-3 leading-[1.04] tracking-tight">
+            You didn’t start a brand to become a <span class="italic font-normal text-electricSoft">full-time keyframer.</span>
+          </h2>
+          <p class="mt-4 font-serifBody text-xl sm:text-2xl text-muted leading-relaxed">
+            Every solo upload carries a hidden 12-hour timeline tax. Audit the log—then stamp it over to Tharun’s pod.
+          </p>
+
+          <!-- Tilted Darkroom Proof Card with Translucent Masking Tape -->
+          <div class="mt-10 max-w-[380px] mx-auto lg:mx-0 relative -rotate-2 hover:rotate-0 transition-transform duration-700">
+            <!-- Translucent Masking Tape Label -->
+            <div class="darkroom-tape absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rotate-1">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-crisp whitespace-nowrap">
+                2:14 AM &middot; TIMELINE FATIGUE
+              </span>
             </div>
-            <div class="mt-3.5 flex items-center justify-between font-mono text-[11px] text-muted">
-              <span id="packaging-src" class="transition-opacity duration-300">SRC: FLAGSHIP_YT_MASTER.MOV</span>
-              <span id="packaging-status" class="text-electricSoft font-bold transition-colors duration-500">HOLD RATE: 84%</span>
+
+            <div class="bg-surface p-3.5 border border-white/15 shadow-2xl">
+              <div class="aspect-[4/4.3] overflow-hidden bg-matte relative">
+                <img
+                  src="tharun-headache.png"
+                  alt="Tharun Naik — 2:14 AM Timeline Fatigue"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x645/19191D/F8FAFC?text=2%3A14+AM+TIMELINE+FATIGUE';"
+                  class="w-full h-full object-cover object-center contrast-105"
+                />
+                <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-matte/80 via-matte/20 to-transparent pointer-events-none"></div>
+                <span class="absolute bottom-2.5 left-2.5 bg-matte/90 border border-white/15 px-2.5 py-1 font-mono text-[9px] uppercase tracking-widest text-muted">
+                  PROOF 02 &middot; RAW_TAKE.MOV
+                </span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Editorial Copy + Interactive Before / After Rewrite Card -->
-        <div class="lg:col-span-7">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-electricSoft font-semibold">
-            02 / WHY CREATORS STALL
-          </span>
-          <h2 class="font-editorial font-bold text-4xl sm:text-6xl text-crisp mt-3 leading-[1.03] tracking-tight">
-            You shouldn’t spend your weekend <span class="italic font-normal text-electricSoft">babysitting keyframes.</span>
-          </h2>
-          <p class="mt-5 font-serifBody text-xl sm:text-2xl text-muted leading-relaxed max-w-2xl">
-            Toggle between a raw creator upload and The Boring Edit’s packaged master—see how rewriting the first 3 seconds and framing transforms click-through and retention.
-          </p>
+        <!-- RIGHT 7 COLUMNS: PERFORATED THERMAL STUDIO RECEIPT & RUBBER INK STAMP -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <div class="w-full max-w-[490px] relative">
 
-          <!-- Interactive Before / After Packaging Switcher Card -->
-          <div class="mt-9 bg-surface border border-white/15 rounded-2xl p-6 sm:p-8 shadow-2xl">
-            <!-- Segmented Switcher Bar with Smooth Sliding Pill -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
-              <div>
-                <span class="font-mono text-[10px] uppercase tracking-widest text-muted block">
-                  COMPARE UPLOAD STATE
+            <!-- Perforated Thermal Receipt Artifact -->
+            <div class="thermal-receipt px-7 sm:px-11 py-11 border-x border-white/15 shadow-2xl font-mono relative overflow-hidden">
+
+              <!-- Distressed Electric-Purple Rubber Ink Stamp Overlay -->
+              <div
+                id="receipt-rubber-stamp"
+                class="ink-stamp-hidden absolute top-[46%] left-1/2 z-30 border-4 border-electric bg-matte/90 px-5 sm:px-6 py-3.5 text-center shadow-[0_0_40px_rgba(124,58,237,0.55)] select-none"
+              >
+                <div class="border border-crisp/35 px-3 py-1.5">
+                  <span class="block text-[9px] sm:text-[10px] tracking-[0.26em] text-amberCta font-bold uppercase">
+                    VOIDED &middot; TIMELINE TRANSFERRED
+                  </span>
+                  <span class="block text-sm sm:text-lg font-extrabold tracking-[0.14em] text-electricSoft mt-1 whitespace-nowrap">
+                    HANDED TO THE BORING EDIT — 48H
+                  </span>
+                </div>
+              </div>
+
+              <!-- Receipt Top Header Metadata -->
+              <div class="text-center border-b-2 border-dotted border-white/20 pb-5">
+                <span class="text-[10px] uppercase tracking-[0.26em] text-electricSoft font-bold block">
+                  THE BORING EDIT &middot; STUDIO AUDIT
                 </span>
-                <p id="rewrite-state-heading" class="editorial-text-swap font-editorial font-bold text-xl text-crisp mt-0.5">
-                  After: The Boring Edit Master Cut
-                </p>
-              </div>
-
-              <div class="relative inline-grid grid-cols-2 p-1 bg-matte rounded-xl border border-white/10 font-mono text-[11px] shrink-0">
-                <!-- Animated Sliding Background Pill -->
-                <div
-                  id="toggle-slider-pill"
-                  class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-electric shadow-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] translate-x-full"
-                ></div>
-
-                <button
-                  onclick="switchPackagingMode('before')"
-                  id="btn-mode-before"
-                  class="relative z-10 px-3.5 py-2 rounded-lg text-muted hover:text-crisp transition-colors duration-300 text-center"
-                >
-                  BEFORE: RAW
-                </button>
-                <button
-                  onclick="switchPackagingMode('after')"
-                  id="btn-mode-after"
-                  class="relative z-10 px-3.5 py-2 rounded-lg text-crisp font-bold transition-colors duration-300 text-center"
-                >
-                  AFTER: BORING EDIT
-                </button>
-              </div>
-            </div>
-
-            <!-- Rewritten Video Title + Opening 3-Second Hook Script (Smooth 450ms Fade & Slide) -->
-            <div id="rewrite-content-wrap" class="editorial-text-swap mt-6 space-y-4">
-              <div class="bg-matte/90 border border-white/10 rounded-xl p-4">
-                <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest mb-1.5">
-                  <span class="text-muted">VIDEO TITLE &amp; PACKAGING ANGLE</span>
-                  <span id="rewrite-ctr-pill" class="text-amberCta font-bold">CTR: 11.4% (+7.3%)</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-crisp tracking-wider mt-1.5">
+                  EDIT_LOG_#014.RAW
+                </h3>
+                <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted uppercase tracking-wider">
+                  <span>DATE: SUNDAY 02:14 AM</span>
+                  <span>SRC: FOUNDER_RAW_TAKE.MOV</span>
                 </div>
-                <p id="rewrite-video-title" class="font-editorial font-bold text-lg sm:text-xl text-crisp leading-snug">
-                  “I Replaced 18 Hours of Editing With One System (84% Retention)”
-                </p>
               </div>
 
-              <div class="bg-matte/90 border border-white/10 rounded-xl p-4">
-                <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest mb-1.5">
-                  <span class="text-muted">0:00 – 0:03 OPENING HOOK SCRIPT</span>
-                  <span id="rewrite-pacing-pill" class="text-electricSoft font-bold">J-CUT + SUB-BASS HIT</span>
+              <!-- Itemized DIY Editing Time Drains -->
+              <div id="receipt-line-items" class="py-6 space-y-4 text-xs sm:text-[13px]">
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="text-crisp/90">01. Syncing &amp; trimming dead pauses</span>
+                  <span class="text-amberCta font-bold shrink-0">03h 40m</span>
                 </div>
-                <p id="rewrite-hook-script" class="font-serifBody italic text-lg sm:text-xl text-crisp/95 leading-relaxed">
-                  “[0:00 Sub-Bass Hit] Most creators lose 62% of viewers before second four—here’s the exact timeline fix.”
-                </p>
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="text-crisp/90">02. Hunting B-roll &amp; sound effects</span>
+                  <span class="text-amberCta font-bold shrink-0">04h 15m</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="text-crisp/90">03. Animating captions frame-by-frame</span>
+                  <span class="text-amberCta font-bold shrink-0">02h 50m</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="text-crisp/90">04. Re-exporting after audio clipping</span>
+                  <span class="text-amberCta font-bold shrink-0">01h 30m</span>
+                </div>
               </div>
-            </div>
 
-            <!-- 2 Clean Telemetry Metric Boxes -->
-            <div id="rewrite-metrics-wrap" class="editorial-text-swap mt-6 grid grid-cols-2 gap-3 pt-4 border-t border-white/10 font-mono">
-              <div class="bg-matte/80 p-3.5 rounded-lg border border-white/10">
-                <span class="text-[10px] text-muted block">0:03 HOOK HOLD</span>
-                <span id="metric-hook" class="text-lg sm:text-xl font-bold text-electricSoft mt-0.5 block">84%</span>
+              <!-- Dotted Divider + Dual Total Comparison Lines -->
+              <div class="border-t-2 border-b-2 border-dotted border-white/25 py-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-muted">
+                    DIY EDITING TAX:
+                  </span>
+                  <span id="receipt-diy-total" class="text-xs sm:text-sm font-extrabold text-crisp tracking-tight transition-all duration-300">
+                    TOTAL: 12H 15M WASTED / 1 VIDEO
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-electricSoft">
+                    YOUR EDIT TIME W/ US:
+                  </span>
+                  <span class="text-sm sm:text-base font-extrabold text-amberCta tracking-tight">
+                    00H 00M
+                  </span>
+                </div>
               </div>
-              <div class="bg-matte/80 p-3.5 rounded-lg border border-white/10">
-                <span class="text-[10px] text-muted block">AVG RETENTION</span>
-                <span id="metric-retention" class="text-lg sm:text-xl font-bold text-crisp mt-0.5 block">68%</span>
+
+              <!-- Interactive Stamp Trigger Button -->
+              <div class="pt-6">
+                <button
+                  id="receipt-stamp-btn"
+                  onclick="toggleReceiptStamp()"
+                  class="w-full py-3.5 px-5 bg-amberCta hover:bg-amberHover text-matte font-mono text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-lg shadow-amberCta/25"
+                >
+                  Void &amp; Hand Off &rarr;
+                </button>
               </div>
+
+              <!-- Barcode & Production Queued Footer (Revealed on Stamp) -->
+              <div
+                id="receipt-queued-footer"
+                class="editorial-text-swap opacity-45 mt-6 pt-5 border-t border-dotted border-white/20 text-center"
+              >
+                <div class="h-7 w-4/5 mx-auto mb-2.5" style="background: repeating-linear-gradient(90deg, #F8FAFC 0px, #F8FAFC 2px, transparent 2px, transparent 5px, #A78BFA 5px, #A78BFA 6px, transparent 6px, transparent 10px);"></div>
+                <span id="receipt-status-text" class="text-[10px] uppercase tracking-[0.22em] text-muted block">
+                  AWAITING STUDIO HANDOFF &middot; BARCODE #014
+                </span>
+              </div>
+
             </div>
           </div>
         </div>
@@ -444,11 +512,26 @@
     </section>
 
     <!-- =========================================================
-         SECTION 03 — CLEAN EDITORIAL PHOTO TRIPTYCH
-         Pure framing on both side portraits (no overlay pills or stats)
+         SECTION 03 — CLEAN STUDIO TRIPTYCH
+         Zero overlay badges or bottom stat clutter on portraits
          ========================================================= -->
-    <section id="archive" class="border-t hairline py-20 sm:py-28 px-5 sm:px-10 max-w-[1380px] mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+    <section id="reel" class="border-t hairline py-20 sm:py-28">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-10 mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-electricSoft font-semibold">
+            03 / STUDIO CONTACT SHEET
+          </span>
+          <h2 class="font-editorial font-bold text-4xl sm:text-6xl text-crisp mt-2 leading-[1.03] tracking-tight">
+            Frames That Hold <span class="font-script font-normal text-amberCta text-5xl sm:text-7xl">Attention</span>
+          </h2>
+        </div>
+        <p class="font-serifBody italic text-lg sm:text-xl text-muted max-w-md">
+          “Every cut is paced like a cinema trailer—built around Tharun’s real creator footage, studio setups, and retention arcs.”
+        </p>
+      </div>
+
+      <!-- 3-Card Staggered Editorial Photo Triptych (Clean Portraits) -->
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <!-- Left Tilted Card: Clean Studio Portrait -->
         <div class="md:col-span-4 md:-rotate-2 transition-transform duration-500 hover:rotate-0">
           <div class="bg-surface p-3.5 border border-white/15 rounded-xl shadow-2xl">
@@ -499,8 +582,8 @@
     </section>
 
     <!-- =========================================================
-         SECTION 04 — SNAPPING CLAPPERBOARD & ZERO-LAG VIP PASS
-         Pre-stacked take images for instantaneous switching + adaptive framing
+         SECTION 04 — MASTER SLATE CLAPPERBOARD & ZERO-LAG VIP PASS
+         Pre-stacked take images + smooth 650ms morphing viewfinder
          ========================================================= -->
     <section id="studio-console" class="border-t hairline py-20 sm:py-28 px-5 sm:px-10 max-w-[1380px] mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
@@ -615,7 +698,7 @@
               <span class="text-amberCta font-bold">● LIVE</span>
             </div>
 
-            <!-- Adaptive Viewfinder Monitor Frame with Explicit Numeric Dimensions for Smooth CSS Morphing -->
+            <!-- Adaptive Viewfinder Monitor Frame (192x340, 332x187, 264x330) -->
             <div class="w-full flex items-center justify-center">
               <div
                 id="pass-monitor-frame"
@@ -663,7 +746,7 @@
                 <span id="pass-retention-readout" class="text-electricSoft font-bold">PEAK HOLD: 86%</span>
               </div>
               <div id="pass-waveform" class="h-10 bg-matte/90 rounded-lg border border-white/10 px-2.5 py-1.5 flex items-center gap-1 overflow-hidden">
-                <!-- Populated dynamically with explicit hex colors & staggered delays -->
+                <!-- Populated dynamically with explicit #7C3AED and #F59E0B inline colors -->
               </div>
             </div>
 
@@ -751,125 +834,56 @@
       drawer.classList.toggle('hidden');
     }
 
-    let currentPackagingMode = null;
-    let packagingSwapTimer = null;
+    // =========================================================
+    // SECTION 02 — PERFORATED STUDIO TIME-RECEIPT & RUBBER STAMP
+    // =========================================================
+    let isReceiptStamped = false;
 
-    // SECTION 02 — Smooth Cinema-Paced Hook & Packaging Rewrite Switcher
-    const packagingStates = {
-      before: {
-        modeTag: 'RAW UPLOAD',
-        badge: '4.1% CTR · 41% HOOK',
-        badgeClass: 'absolute bottom-3 right-3 z-10 bg-rose-600 text-crisp font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded shadow-lg transition-all duration-500',
-        src: 'SRC: FOUNDER_RAW_TAKE.MOV',
-        status: 'HOLD RATE: 41%',
-        heading: 'Before: Raw Creator Upload',
-        ctrPill: 'CTR: 4.1% (LOW CLICK)',
-        ctrPillClass: 'text-rose-400 font-bold',
-        title: '“How I Built My Editing Agency From Scratch (Full Story)”',
-        pacingPill: '35s SLOW INTRO · NO SFX',
-        pacingPillClass: 'text-muted font-bold',
-        script: '“Hey guys, welcome back to the channel, today I want to talk about how I started editing videos and why it takes so long...”',
-        hookMetric: '41%',
-        retentionMetric: '29%'
-      },
-      after: {
-        modeTag: 'MASTER PACKAGED',
-        badge: '11.4% CTR · 84% HOOK',
-        badgeClass: 'absolute bottom-3 right-3 z-10 bg-electric text-crisp font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded shadow-lg transition-all duration-500',
-        src: 'SRC: FLAGSHIP_YT_MASTER.MOV',
-        status: 'HOLD RATE: 84%',
-        heading: 'After: The Boring Edit Master Cut',
-        ctrPill: 'CTR: 11.4% (+7.3%)',
-        ctrPillClass: 'text-amberCta font-bold',
-        title: '“I Replaced 18 Hours of Editing With One System (84% Retention)”',
-        pacingPill: 'J-CUT + SUB-BASS HIT',
-        pacingPillClass: 'text-electricSoft font-bold',
-        script: '“[0:00 Sub-Bass Hit] Most creators lose 62% of viewers before second four—here’s the exact timeline fix.”',
-        hookMetric: '84%',
-        retentionMetric: '68%'
-      }
-    };
+    function toggleReceiptStamp() {
+      isReceiptStamped = !isReceiptStamped;
 
-    function switchPackagingMode(mode, instant = false) {
-      const s = packagingStates[mode];
-      if (!s || (mode === currentPackagingMode && !instant)) return;
-      currentPackagingMode = mode;
+      const stampEl = document.getElementById('receipt-rubber-stamp');
+      const itemsEl = document.getElementById('receipt-line-items');
+      const diyTotalEl = document.getElementById('receipt-diy-total');
+      const btnEl = document.getElementById('receipt-stamp-btn');
+      const footerEl = document.getElementById('receipt-queued-footer');
+      const statusTextEl = document.getElementById('receipt-status-text');
 
-      const btnBefore = document.getElementById('btn-mode-before');
-      const btnAfter = document.getElementById('btn-mode-after');
-      const sliderPill = document.getElementById('toggle-slider-pill');
-      const imgBefore = document.getElementById('exhibit-img-before');
-      const imgAfter = document.getElementById('exhibit-img-after');
+      if (isReceiptStamped) {
+        stampEl.classList.remove('ink-stamp-hidden', 'ink-stamp-active');
+        void stampEl.offsetWidth;
+        stampEl.classList.add('ink-stamp-active');
 
-      // Glide toggle slider pill & crossfade + subtle scale on exhibit images (650ms)
-      if (mode === 'before') {
-        sliderPill.classList.remove('translate-x-full', 'bg-electric');
-        sliderPill.classList.add('translate-x-0', 'bg-rose-600');
-        btnBefore.className = 'relative z-10 px-3.5 py-2 rounded-lg text-crisp font-bold transition-colors duration-300 text-center';
-        btnAfter.className = 'relative z-10 px-3.5 py-2 rounded-lg text-muted hover:text-crisp transition-colors duration-300 text-center';
+        itemsEl.classList.add('receipt-row-dimmed');
+        diyTotalEl.classList.add('line-through', 'opacity-45');
 
-        imgBefore.classList.remove('opacity-0', 'scale-105', 'pointer-events-none');
-        imgBefore.classList.add('opacity-100', 'scale-100');
-        imgAfter.classList.remove('opacity-100', 'scale-100');
-        imgAfter.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+        btnEl.textContent = '↺ Reset Time Audit Log';
+        btnEl.className = 'w-full py-3.5 px-5 bg-surface hover:bg-matte text-crisp border border-white/20 font-mono text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300';
+
+        footerEl.classList.remove('opacity-45');
+        footerEl.classList.add('opacity-100');
+        statusTextEl.textContent = 'STATUS: IN PRODUCTION · 48H MASTER QUEUED';
+        statusTextEl.className = 'text-[10px] uppercase tracking-[0.2em] text-electricSoft font-bold block';
       } else {
-        sliderPill.classList.remove('translate-x-0', 'bg-rose-600');
-        sliderPill.classList.add('translate-x-full', 'bg-electric');
-        btnBefore.className = 'relative z-10 px-3.5 py-2 rounded-lg text-muted hover:text-crisp transition-colors duration-300 text-center';
-        btnAfter.className = 'relative z-10 px-3.5 py-2 rounded-lg text-crisp font-bold transition-colors duration-300 text-center';
+        stampEl.classList.remove('ink-stamp-active');
+        stampEl.classList.add('ink-stamp-hidden');
 
-        imgAfter.classList.remove('opacity-0', 'scale-105', 'pointer-events-none');
-        imgAfter.classList.add('opacity-100', 'scale-100');
-        imgBefore.classList.remove('opacity-100', 'scale-100');
-        imgBefore.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+        itemsEl.classList.remove('receipt-row-dimmed');
+        diyTotalEl.classList.remove('line-through', 'opacity-45');
+
+        btnEl.textContent = 'Void & Hand Off →';
+        btnEl.className = 'w-full py-3.5 px-5 bg-amberCta hover:bg-amberHover text-matte font-mono text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-lg shadow-amberCta/25';
+
+        footerEl.classList.remove('opacity-100');
+        footerEl.classList.add('opacity-45');
+        statusTextEl.textContent = 'AWAITING STUDIO HANDOFF · BARCODE #014';
+        statusTextEl.className = 'text-[10px] uppercase tracking-[0.22em] text-muted block';
       }
-
-      document.getElementById('packaging-mode-tag').textContent = s.modeTag;
-      const badgeEl = document.getElementById('packaging-badge');
-      badgeEl.textContent = s.badge;
-      badgeEl.className = s.badgeClass;
-      document.getElementById('packaging-src').textContent = s.src;
-      document.getElementById('packaging-status').textContent = s.status;
-
-      const headingEl = document.getElementById('rewrite-state-heading');
-      const contentWrap = document.getElementById('rewrite-content-wrap');
-      const metricsWrap = document.getElementById('rewrite-metrics-wrap');
-
-      const applyCopy = () => {
-        headingEl.textContent = s.heading;
-        const ctrEl = document.getElementById('rewrite-ctr-pill');
-        ctrEl.textContent = s.ctrPill;
-        ctrEl.className = s.ctrPillClass;
-        document.getElementById('rewrite-video-title').textContent = s.title;
-
-        const pacingEl = document.getElementById('rewrite-pacing-pill');
-        pacingEl.textContent = s.pacingPill;
-        pacingEl.className = s.pacingPillClass;
-
-        document.getElementById('rewrite-hook-script').textContent = s.script;
-        document.getElementById('metric-hook').textContent = s.hookMetric;
-        document.getElementById('metric-retention').textContent = s.retentionMetric;
-      };
-
-      if (instant) {
-        applyCopy();
-        return;
-      }
-
-      clearTimeout(packagingSwapTimer);
-      [headingEl, contentWrap, metricsWrap].forEach((el) => {
-        el.classList.add('opacity-0', 'translate-y-1.5');
-      });
-
-      packagingSwapTimer = setTimeout(() => {
-        applyCopy();
-        [headingEl, contentWrap, metricsWrap].forEach((el) => {
-          el.classList.remove('opacity-0', 'translate-y-1.5');
-        });
-      }, 210);
     }
 
-    // SECTION 04 — Combined Clapperboard + Smooth Morphing VIP Pass
+    // =========================================================
+    // SECTION 04 — MASTER SLATE CLAPPERBOARD & ZERO-LAG VIP PASS
+    // =========================================================
     let currentTakeKey = 'custom';
     let takeSwapTimer = null;
 
@@ -949,13 +963,13 @@
       if (!take || key === currentTakeKey) return;
       currentTakeKey = key;
 
-      // Snap the hinged clapperboard arm (580ms editorial snap)
+      // Snap hinged clapperboard arm (580ms editorial snap)
       const arm = document.getElementById('clapper-arm');
       arm.classList.remove('clap-animate');
       void arm.offsetWidth;
       arm.classList.add('clap-animate');
 
-      // Highlight selected take button & crossfade + subtle scale on pre-stacked images (650ms)
+      // Highlight selected take button & crossfade pre-stacked images (650ms)
       ['vertical', 'flagship', 'custom'].forEach((k) => {
         const btn = document.getElementById('take-btn-' + k);
         const imgEl = document.getElementById('take-img-' + k);
@@ -970,7 +984,7 @@
         }
       });
 
-      // Smoothly morph monitor frame dimensions (width & height) over 650ms
+      // Smoothly morph monitor frame dimensions over 650ms
       const monitorFrame = document.getElementById('pass-monitor-frame');
       monitorFrame.style.width = `${take.widthPx}px`;
       monitorFrame.style.height = `${take.heightPx}px`;
@@ -1029,7 +1043,6 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      switchPackagingMode('after', true);
       renderPassWaveform(1.0);
     });
   </script>
